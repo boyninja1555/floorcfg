@@ -1,0 +1,35 @@
+Configure your apps! Programs!
+Define your game entities! Sprite metadata!
+
+It can do a lot of things, but it's not NEARLY as good as your other options.
+It's clean, I guess? Not that much punctuation! You can comment using an exclamation mark!!
+
+Here's some example configs to seal the deal:
+
+
+scam = false
+
+
+player {
+	"max health"        = 69
+	texture             = nil
+	collider            = null
+	courage             = none  !whitespace is optional btw it just looks nicer
+	"default abilities" = [ "flight" "xray vision" "dum" ]
+}
+
+
+"super amazing settings lol" {
+	width = 3.1415926
+	height = -42
+
+	nested {
+		message = "i am nested!"
+	}
+
+	nested2.0 { message = "i don't need any of those \"new lines\" silly!\n" }
+}
+
+
+!THE FOLLOWING CONFIG IS CURSED
+compact{message=["i am indeed compact""who likes compactness?!??!? YEAH!!"69.2"did you just see that number?"]}
