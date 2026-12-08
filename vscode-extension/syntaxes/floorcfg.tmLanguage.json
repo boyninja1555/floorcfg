@@ -1,0 +1,113 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "floorcfg",
+	"scopeName": "source.floorcfg",
+	"patterns": [
+		{
+			"include": "#comment"
+		},
+		{
+			"include": "#string"
+		},
+		{
+			"include": "#block-header"
+		},
+		{
+			"include": "#assignment"
+		},
+		{
+			"include": "#delimiters"
+		},
+		{
+			"include": "#constants"
+		},
+		{
+			"include": "#numbers"
+		},
+		{
+			"include": "#identifier"
+		}
+	],
+	"repository": {
+		"comment": {
+			"name": "comment.line.floorcfg",
+			"match": "!.*$"
+		},
+		"string": {
+			"name": "string.floorcfg",
+			"begin": "\"",
+			"end": "\"|$",
+			"patterns": [
+				{
+					"include": "#string-escape"
+				},
+				{
+					"include": "#string-invalid-escape"
+				}
+			]
+		},
+		"string-escape": {
+			"name": "constant.character.escape.floorcfg",
+			"match": "\\\\([nrtbf0\\\\\"])"
+		},
+		"string-invalid-escape": {
+			"name": "invalid.illegal.escape.floorcfg",
+			"match": "\\\\."
+		},
+		"block-header": {
+			"match": "(?:(\"[^\"]*\"|[^\\s!={}\\[\\]\"]+))\\s*(?=\\{)",
+			"captures": {
+				"1": {
+					"name": "entity.name.section.floorcfg"
+				}
+			}
+		},
+		"assignment": {
+			"match": "(?:(\"[^\"]*\"|[^\\s!={}\\[\\]\"]+))\\s*(=)",
+			"captures": {
+				"1": {
+					"name": "variable.other.property.floorcfg"
+				},
+				"2": {
+					"name": "keyword.operator.assignment.floorcfg"
+				}
+			}
+		},
+		"delimiters": {
+			"patterns": [
+				{
+					"name": "punctuation.definition.block.floorcfg",
+					"match": "[{}]"
+				},
+				{
+					"name": "punctuation.definition.list.floorcfg",
+					"match": "[\\[\\]]"
+				},
+				{
+					"name": "keyword.operator.assignment.floorcfg",
+					"match": "="
+				}
+			]
+		},
+		"constants": {
+			"patterns": [
+				{
+					"name": "constant.language.boolean.floorcfg",
+					"match": "(?<![^\\s!={}\\[\\]])(true|false)(?![^\\s!={}\\[\\]])"
+				},
+				{
+					"name": "constant.language.null.floorcfg",
+					"match": "(?<![^\\s!={}\\[\\]])(null|nil|none)(?![^\\s!={}\\[\\]])"
+				}
+			]
+		},
+		"numbers": {
+			"name": "constant.numeric.floorcfg",
+			"match": "(?<![^\\s!={}\\[\\]])[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE][+-]?\\d+)?(?![^\\s!={}\\[\\]])"
+		},
+		"identifier": {
+			"name": "variable.other.floorcfg",
+			"match": "[^\\s!={}\\[\\]]+"
+		}
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"private": true,
+	"displayName": "floorcfg",
+	"name": "floorcfg",
+	"version": "1.0.0",
+	"publisher": "boyninja1555",
+	"description": "Syntax highlighting and language support for floorcfg files",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/boyninja1555/floorcfg.git",
+		"directory": "vscode-extension"
+	},
+	"engines": {
+		"vscode": "^1.149.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "floorcfg",
+				"aliases": [
+					"floorcfg"
+				],
+				"extensions": [
+					".cfg"
+				],
+				"configuration": "./language.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "floorcfg",
+				"scopeName": "source.floorcfg",
+				"path": "./syntaxes/floorcfg.tmLanguage.json"
+			}
+		]
+	}
+}
