@@ -1,5 +1,6 @@
 #include "floorcfg.hpp"
 #include <ranges>
+#include <charconv>
 
 namespace FloorCfg
 {
