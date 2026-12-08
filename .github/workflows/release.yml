@@ -70,6 +70,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           path: floorcfg-${{ matrix.platform }}.${{ matrix.ext }}
+          name: floorcfg-${{ matrix.platform }}.${{ matrix.ext }}
 
   release:
     needs: build
