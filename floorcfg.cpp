@@ -297,8 +297,10 @@ namespace FloorCfg
 		in_string = false;
 		in_escape = false;
 
-		for (char c : text)
+		for (std::size_t i = 0; i < text.length(); i++, col++)
 		{
+			char c = text.at(i);
+
 			if (c == '\n')
 			{
 				if (!FlushTemp()) return false;
